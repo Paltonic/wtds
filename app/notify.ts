@@ -16,8 +16,24 @@ export function notifyEnabled(): boolean {
 
 export function sendNotification(title: string, body: string) {
   if (!notifyEnabled()) return;
+  const options: NotificationOptions = { body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png" };
+
+  // installed app (and Android Chrome) can only show notifications through the service worker
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .getRegistration()
+      .then((reg) => {
+        if (reg) return reg.showNotification(title, options);
+        new Notification(title, options);
+      })
+      .catch(() => {
+        // some phone browsers don't allow this, so just skip
+      });
+    return;
+  }
+
   try {
-    new Notification(title, { body });
+    new Notification(title, options);
   } catch {
     // some phone browsers don't allow this, so just skip
   }

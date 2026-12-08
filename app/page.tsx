@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Celebration from "./Celebration";
 import { LangButton, LangProvider, QUOTES, localeOf, useLang } from "./lang";
+import InstallApp from "./InstallApp";
 import Mascot from "./Mascot";
 import Notifications from "./Notifications";
 import Reminders from "./Reminders";
@@ -193,6 +194,7 @@ function App() {
           <div className="tagline">{t("tagline")}</div>
         </div>
         <div className="head-right">
+          <InstallApp />
           <LangButton />
           <Notifications tasks={tasks} today={today} ready={loaded} />
           <button

@@ -26,6 +26,7 @@ const EN = {
   toDark: "Switch to dark mode",
   toLight: "Switch to light mode",
   switchLang: "Ganti ke Bahasa Indonesia",
+  installApp: "Install Verity as an app",
 
   // tasks
   taskNamePlaceholder: "New task...",
@@ -143,6 +144,7 @@ const ID: Dict = {
   navTask: "Tugas",
   navAi: "Teman AI",
   toDark: "Ganti ke mode gelap",
+  installApp: "Pasang Verity sebagai aplikasi",
   toLight: "Ganti ke mode terang",
   switchLang: "Switch to English",
 
